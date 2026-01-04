@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Suvidha - Coming Soon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
+            background: #ffffff;
+        }
+
+        /* Animated gradient text */
+        .gradient-text {
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Morphing blob animation */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.15;
+            animation: blobMorph 7s ease-in-out infinite;
+        }
+
+        @keyframes blobMorph {
+            0%, 100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            50% {
+                border-radius: 50% 50% 40% 60% / 40% 50% 60% 50%;
+                transform: translate(-30px, 30px) scale(0.9);
+            }
+            75% {
+                border-radius: 70% 30% 50% 50% / 30% 70% 50% 50%;
+                transform: translate(30px, 50px) scale(1.05);
+            }
+        }
+
+        /* Pulse ring animation */
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.9);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(0.9);
+                opacity: 1;
+            }
+        }
+
+        /* Icon bounce */
+        .icon-bounce {
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+            75% {
+                transform: translateY(-5px) rotate(-5deg);
+            }
+        }
+
+        /* Reveal animation */
+        .reveal {
+            animation: reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes reveal {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .reveal-delay-1 { animation-delay: 0.2s; }
+        .reveal-delay-2 { animation-delay: 0.4s; }
+        .reveal-delay-3 { animation-delay: 0.6s; }
+        .reveal-delay-4 { animation-delay: 0.8s; }
+        .reveal-delay-5 { animation-delay: 1s; }
+        .reveal-delay-6 { animation-delay: 1.2s; }
+
+        /* Shimmer effect */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Rotate scale */
+        .rotate-scale {
+            animation: rotateScale 4s ease-in-out infinite;
+        }
+        
+
+        @keyframes rotateScale {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+            }
+        }
+
+        /* Feature card hover */
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Number counter animation */
+        .counter {
+            animation: countPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+
+<body class="relative">
+    <!-- Animated Blobs Background -->
+    <div class="blob w-96 h-96 bg-purple-300 top-0 right-0"></div>
+    <div class="blob w-80 h-80 bg-blue-300 bottom-0 left-0" style="animation-delay: 2s;"></div>
+    <div class="blob w-72 h-72 bg-pink-300 top-1/2 left-1/2" style="animation-delay: 4s;"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles-container"></div>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center p-4 md:p-6 relative z-10 overflow-y-auto">
+        <div class="text-center max-w-6xl mx-auto py-8">
+            
+            <!-- Logo with pulse rings -->
+            <!-- <div class="reveal relative mb-6 inline-block">
+                <div class="pulse-ring absolute inset-0 w-24 h-24 md:w-32 md:h-32 border-4 border-purple-400 rounded-full mx-auto"></div>
+                <div class="pulse-ring absolute inset-0 w-24 h-24 md:w-32 md:h-32 border-4 border-blue-400 rounded-full mx-auto" style="animation-delay: 0.5s;"></div>
+                <div class="rotate-scale w-24 h-24 md:w-32 md:h-32 mx-auto bg-gradient-to-br from-purple-500 via-pink-500 to-blue-500 rounded-3xl shadow-2xl flex items-center justify-center">
+                    <svg class="w-12 h-12 md:w-16 md:h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round"     stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+            </div> -->
+
+            <!-- Title with gradient animation -->
+            <h1 class="reveal reveal-delay-1 text-5xl md:text-7xl lg:text-8xl font-bold mb-3 tracking-tight gradient-text">
+                Prime Suvidha
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="reveal reveal-delay-2 text-xl md:text-2xl lg:text-3xl text-gray-700 mb-6 font-light">
+                Your Daily Life, <span class="gradient-text font-semibold">Reimagined</span>
+            </p>
+
+            <!-- Coming Soon Badge with shimmer -->
+            <div class="reveal reveal-delay-3 inline-block mb-6">
+                <div class="shimmer bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 rounded-full px-6 py-2 md:px-8 md:py-3 shadow-lg">
+                    <p class="text-white text-base md:text-lg font-semibold">LAUNCHING IN 2026</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="reveal reveal-delay-3 text-gray-600 text-base md:text-lg lg:text-xl mb-8 leading-relaxed px-4 max-w-3xl mx-auto">
+                Connecting you with trusted local service providers for all your daily needs. From morning chai to evening tiffin, from laundry to home services — <span class="gradient-text font-medium">everything at your fingertips</span>.
+            </p>
+
+            <!-- Feature Highlights -->
+            <div class="reveal reveal-delay-4 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-8 px-4 max-w-4xl mx-auto">
+                <div class="feature-card bg-gradient-to-br from-purple-50 to-white p-4 md:p-6 rounded-2xl shadow-lg border border-purple-100">
+                    <div class="text-3xl md:text-4xl mb-2">⚡</div>
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1">Instant Booking</h3>
+                    <p class="text-xs md:text-sm text-gray-600">Book services in seconds with just a few taps</p>
+                </div>
+                <div class="feature-card bg-gradient-to-br from-pink-50 to-white p-4 md:p-6 rounded-2xl shadow-lg border border-pink-100">
+                    <div class="text-3xl md:text-4xl mb-2">🛡️</div>
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1">Trusted Providers</h3>
+                    <p class="text-xs md:text-sm text-gray-600">Verified and reliable local service professionals</p>
+                </div>
+                <div class="feature-card bg-gradient-to-br from-blue-50 to-white p-4 md:p-6 rounded-2xl shadow-lg border border-blue-100">
+                    <div class="text-3xl md:text-4xl mb-2">💳</div>
+                    <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1">Easy Payments</h3>
+                    <p class="text-xs md:text-sm text-gray-600">Multiple payment options for your convenience</p>
+                </div>
+            </div>
+
+            <!-- Animated Service Icons -->
+            <div class="reveal reveal-delay-4 mb-8">
+                <p class="text-gray-500 text-xs md:text-sm mb-4 font-medium uppercase tracking-wider">Services We're Bringing</p>
+                <div class="flex justify-center gap-3 md:gap-4 flex-wrap">
+                    <div class="icon-bounce w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer" style="animation-delay: 0s;">
+                        <span class="text-2xl md:text-3xl">🏠</span>
+                    </div>
+                    <div class="icon-bounce w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer" style="animation-delay: 0.2s;">
+                        <span class="text-2xl md:text-3xl">🍵</span>
+                    </div>
+                    <div class="icon-bounce w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer" style="animation-delay: 0.4s;">
+                        <span class="text-2xl md:text-3xl">🥛</span>
+                    </div>
+                    <div class="icon-bounce w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer" style="animation-delay: 0.6s;">
+                        <span class="text-2xl md:text-3xl">🍱</span>
+                    </div>
+                    <div class="icon-bounce w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-violet-100 to-violet-200 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer" style="animation-delay: 0.8s;">
+                        <span class="text-2xl md:text-3xl">✨</span>
+                    </div>
+                    <div class="icon-bounce w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-rose-100 to-rose-200 rounded-2xl flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer" style="animation-delay: 1s;">
+                        <span class="text-2xl md:text-3xl">🧹</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="reveal reveal-delay-5 grid grid-cols-3 gap-3 md:gap-6 mb-8 px-4 max-w-2xl mx-auto">
+                <div class="text-center">
+                    <div class="counter text-2xl md:text-4xl font-bold gradient-text mb-1">50+</div>
+                    <p class="text-xs md:text-sm text-gray-600">Services</p>
+                </div>
+                <div class="text-center">
+                    <div class="counter text-2xl md:text-4xl font-bold gradient-text mb-1" style="animation-delay: 0.2s;">100+</div>
+                    <p class="text-xs md:text-sm text-gray-600">Providers</p>
+                </div>
+                <div class="text-center">
+                    <div class="counter text-2xl md:text-4xl font-bold gradient-text mb-1" style="animation-delay: 0.4s;">24/7</div>
+                    <p class="text-xs md:text-sm text-gray-600">Support</p>
+                </div>
+            </div>
+
+            <!-- CTA Button with shimmer -->
+            <!-- <button class="reveal reveal-delay-5 shimmer bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white px-8 py-4 md:px-10 md:py-5 rounded-full font-bold text-base md:text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 relative overflow-hidden">
+                <span class="relative z-10">Get Early Access</span>
+            </button> -->
+
+            <!-- Footer -->
+            <p class="reveal reveal-delay-6 text-gray-500 text-xs md:text-sm mt-8 italic">
+                Revolutionizing local services, one tap at a time
+            </p>
+
+           <footer class="relative z-10 w-full bg-gradient-to-r from-purple-50 via-pink-50 to-blue-50 border-t border-gray-200 py-4 sm:py-5 mt-8 m-0">
+            <div class="mx-auto px-4 text-center max-w-screen-sm sm:max-w-screen-md md:max-w-screen-lg lg:max-w-screen-xl">
+                <p class="text-xs sm:text-sm md:text-base text-gray-600 hover:text-gray-900 transition-colors duration-300 break-words m-0">
+                © <span id="year"></span> Developed by
+                <a
+                    href="https://www.astrioninnovation.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-gray-700 hover:text-blue-600 transition break-words"
+                >
+                    www.astrioninnovation.com
+                </a>.
+                All rights reserved.
+                </p>
+            </div>
+            </footer>
+
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles-container');
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+        
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = (Math.random() * 10 + 5) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Button interaction
+        const button = document.querySelector('button');
+        button.addEventListener('click', function() {
+            this.innerHTML = '<span class="relative z-10">🎉 You\'re on the list!</span>';
+            this.classList.add('scale-110');
+            
+            // Create success particles
+            for (let i = 0; i < 20; i++) {
+                const successParticle = document.createElement('div');
+                successParticle.style.position = 'fixed';
+                successParticle.style.left = '50%';
+                successParticle.style.top = '50%';
+                successParticle.style.width = '8px';
+                successParticle.style.height = '8px';
+                successParticle.style.borderRadius = '50%';
+                successParticle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                successParticle.style.pointerEvents = 'none';
+                successParticle.style.zIndex = '9999';
+                document.body.appendChild(successParticle);
+                
+                const angle = (Math.PI * 2 * i) / 20;
+                const velocity = 100 + Math.random() * 100;
+                
+                successParticle.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { 
+                        transform: `translate(calc(-50% + ${Math.cos(angle) * velocity}px), calc(-50% + ${Math.sin(angle) * velocity}px)) scale(0)`,
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                }).onfinish = () => successParticle.remove();
+            }
+            
+            setTimeout(() => {
+                this.innerHTML = '<span class="relative z-10">Get Early Access</span>';
+                this.classList.remove('scale-110');
+            }, 3000);
+        });
+
+        // Icon hover effect
+        document.querySelectorAll('.icon-bounce').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.2) rotate(10deg)';
+            });
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+    </script>
+</body>
+</html>
